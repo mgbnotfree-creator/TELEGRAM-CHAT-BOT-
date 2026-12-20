@@ -1,0 +1,107 @@
+services:
+  - type: web
+    name: mgb-gf-chatbot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn bot:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: GEMINI_THINKING_BUDGET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: "https://api.openai.com/v1"
+      - key: OPENAI_TRANSCRIBE_MODEL
+        value: "whisper-1"
+      - key: GROK_API_KEY
+        sync: false
+      - key: GROK_MODEL
+        sync: false
+      - key: GROK_BASE_URL
+        value: "https://api.x.ai/v1"
+      - key: AI_PROVIDER_ORDER
+        value: "gemini,openai,grok"
+      - key: AI_ROUTING_MODE
+        value: "fallback"
+      - key: AI_TIMEOUT_SEC
+        value: "22"
+      - key: AI_RATE_COOLDOWN_SEC
+        value: "60"
+      - key: AI_QUOTA_COOLDOWN_SEC
+        value: "21600"
+      - key: MAX_OUTPUT_TOKENS
+        value: "500"
+      - key: MONGO_URI
+        sync: false
+      - key: PUBLIC_MODE
+        value: "false"
+      - key: PUBLIC_URL
+        sync: false
+      - key: LOGGER_ID
+        value: "0"
+      - key: BOT_NAME
+        value: "╰┈ᴹᴳᴮ┈➤ ɢꜰ ᴄʜᴀᴛʙᴏᴛ"
+      - key: MAX_HISTORY
+        value: "12"
+      - key: USE_BUTTON_STYLES
+        value: "true"
+      - key: USE_PREMIUM_EMOJIS
+        value: "true"
+      - key: PREMIUM_EMOJI_MAP
+        sync: false
+      - key: STICKER_MAP
+        sync: false
+      - key: MAX_GROUP_LOG
+        value: "24"
+      - key: MAX_GROUP_MEMBER_MSGS
+        value: "8"
+      - key: MAX_GROUP_MEMBERS_IN_CONTEXT
+        value: "45"
+      - key: GROUP_AUTO_REPLY
+        value: "true"
+      - key: AUTO_SYNC_ADMINS
+        value: "true"
+      - key: ENABLE_AUTO_FACT_LEARNING
+        value: "true"
+      - key: ENABLE_AUTO_REACTIONS
+        value: "true"
+      - key: ENABLE_STICKER_REPLIES
+        value: "true"
+      - key: ENABLE_VISION
+        value: "true"
+      - key: ENABLE_VOICE_STT
+        value: "true"
+      - key: ENABLE_VOICE_TTS
+        value: "true"
+      - key: TTS_VOICE
+        value: "hi-IN-SwaraNeural"
+      - key: MAX_MEDIA_BYTES
+        value: "8388608"
+      - key: USER_COOLDOWN_SEC
+        value: "2.0"
+      - key: USER_MAX_PER_MIN
+        value: "12"
+      - key: GROUP_MAX_PER_MIN
+        value: "24"
+      - key: TIMEZONE_OFFSET_MIN
+        value: "330"
+      - key: ENABLE_BIRTHDAY_WISHES
+        value: "true"
+      - key: ENABLE_IDLE_CHECKIN
+        value: "false"
+      - key: IDLE_CHECKIN_HOURS
+        value: "12"
+      - key: ENABLE_AUTO_BACKUP
+        value: "true"
+      - key: BACKUP_INTERVAL_HOURS
+        value: "24"
