@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+httpx
+pymongo[srv]
+certifi
+edge-tts
